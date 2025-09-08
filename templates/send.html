@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Send Instagram Message</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container py-5">
+    <div class="card shadow-lg p-4 rounded-4" style="max-width: 600px; margin: auto;">
+        <h2 class="mb-4">📩 Send Instagram Message</h2>
+
+        {% if sent %}
+            <div class="alert alert-success">✅ Message sent successfully!</div>
+        {% endif %}
+        {% if error %}
+            <div class="alert alert-danger">❌ Error: {{ error }}</div>
+        {% endif %}
+
+        <form method="POST" class="mb-3">
+            <div class="mb-3">
+                <label class="form-label">Select Chat</label>
+                <select name="recipient" class="form-select" required>
+                    {% for value, name in chats %}
+                        <option value="{{ value }}">{{ name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Type your Message</label>
+                <textarea name="message" class="form-control" placeholder="Type your message here" rows="4" required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Send Message</button>
+            <a href="/control" class="btn btn-secondary ms-2">Back to Control Panel</a>
+        </form>
+    </div>
+</div>
+</body>
+</html>
